@@ -1,0 +1,13 @@
+{
+  "rfi": {
+    "subject": "Anchor bolt projection at column base plates, 05 12 00",
+    "question": { "body": "Detail 3/S-502 shows a 3 inch anchor bolt projection above the top of grout. The steel erection drawings show 2-1/2 inches. Please confirm the required projection." },
+    "rfi_manager_id": 99519,
+    "assignee_ids": [100299],
+    "received_from_login_information_id": 100298,
+    "responsible_contractor_id": 3871893,
+    "due_date": "2026-12-18",
+    "drawing_number": "S-502",
+    "reference": "Detail 3/S-502, steel erection drawings"
+  }
+}
