@@ -5,3 +5,6 @@ __pycache__/
 *token*.json
 .tokens/
 *.db
+chunks.json
+chunk_vecs.npy
+chunk_vecs.sha

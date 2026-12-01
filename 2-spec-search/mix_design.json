@@ -1,0 +1,10 @@
+{
+  "element": "foundation walls",
+  "cement": "ASTM C150 Type I/II",
+  "fly_ash_percent": 25,
+  "water_cement_ratio": 0.48,
+  "strength_28_day_psi": 4000,
+  "air_content_percent": 6.0,
+  "max_aggregate_in": 1.0,
+  "slump_in": 5
+}

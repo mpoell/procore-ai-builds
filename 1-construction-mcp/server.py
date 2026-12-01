@@ -4,10 +4,14 @@ Runs over stdio, so stdout belongs to the MCP protocol. All logging goes
 to stderr. Run `uv run seed.py` first to create construction.db.
 """
 
+import contextlib
+import importlib.util
 import logging
+import os
 import re
 import sqlite3
 import sys
+import threading
 from datetime import date
 from pathlib import Path
 
@@ -21,8 +25,15 @@ log = logging.getLogger("construction-logs")
 
 # Absolute path: Claude Desktop does not start the server in this folder.
 DB = Path(__file__).parent / "construction.db"
+# The spec-book index from Build 3 (2-spec-search): chunks.json + cached embeddings.
+SPEC_SEARCH_DIR = Path(__file__).resolve().parent.parent / "2-spec-search"
 READ_ONLY = ToolAnnotations(read_only_hint=True, open_world_hint=False)
 SPEC_SECTION = re.compile(r"^\d{2} \d{2} \d{2}$")
+SPEC_SECTION_LOOSE = re.compile(r"^\d{2} ?\d{2} ?\d{2}(\.\d+)?$")  # '03 30 00', '033000', '09 90 00.10'
+SPEC_TOP_K = 5
+
+_spec_index = None
+_spec_lock = threading.Lock()
 
 mcp = MCPServer("construction-logs")
 
@@ -111,6 +122,7 @@ def search_logs(text: str) -> str:
     or a spec section number like '03 30 00', but not the item number.
     Matches against RFI subjects, submittal titles, and spec sections.
     Read the specs://index resource for the list of valid spec sections.
+    This searches the logs only; for what the spec book requires, use search_specs.
 
     Returns one line per match: which log it came from, number, spec
     section, status and subject/title.
@@ -130,6 +142,83 @@ def search_logs(text: str) -> str:
     lines = [f"- {r['log']} {r['number']} · {r['spec_section']} · {r['status']} · {r['subject']}"
              for r in rows]
     return "\n".join([f"{len(rows)} match{'es' if len(rows) != 1 else ''} for {text!r}:", *lines])
+
+
+def spec_index_loaded():
+    """Load the spec-book search index on first use (model load takes seconds; startup stays fast).
+
+    stdout carries the MCP protocol, so anything the ML libraries print while loading is
+    sent to stderr, and Hugging Face progress bars are off. If the embedding model is
+    already cached, Hugging Face runs offline: no network call on a tool call.
+    """
+    global _spec_index
+    with _spec_lock:
+        if _spec_index is not None:
+            return _spec_index
+        search_py, chunks = SPEC_SEARCH_DIR / "search.py", SPEC_SEARCH_DIR / "chunks.json"
+        if not search_py.exists() or not chunks.exists():
+            raise ToolError(f"The spec book index is missing ({chunks}). Run `uv run python parse.py` "
+                            f"in {SPEC_SEARCH_DIR} to build it.")
+        os.environ.setdefault("HF_HUB_DISABLE_PROGRESS_BARS", "1")
+        os.environ.setdefault("TRANSFORMERS_VERBOSITY", "error")
+        os.environ.setdefault("TOKENIZERS_PARALLELISM", "false")
+        hf_home = Path(os.environ.get("HF_HOME", Path.home() / ".cache" / "huggingface"))
+        if (hf_home / "hub" / "models--BAAI--bge-small-en-v1.5").exists():
+            os.environ.setdefault("HF_HUB_OFFLINE", "1")
+        log.info("loading spec book index from %s", SPEC_SEARCH_DIR)
+        try:
+            # The MCP stdio transport holds its own handle on the real stdout, so this only
+            # reroutes stray print()s from the ML libraries; protocol messages are unaffected.
+            with contextlib.redirect_stdout(sys.stderr):
+                spec = importlib.util.spec_from_file_location("spec_search", search_py)
+                module = importlib.util.module_from_spec(spec)
+                spec.loader.exec_module(module)
+                _spec_index = module.SpecIndex(chunks)
+        except Exception as e:
+            log.exception("spec index failed to load")
+            raise ToolError(f"Could not load the spec book index: {e}") from e
+        log.info("spec book index ready: %d chunks", len(_spec_index.chunks))
+        return _spec_index
+
+
+@mcp.tool(annotations=READ_ONLY)
+def search_specs(query: str, section: str | None = None) -> str:
+    """Search the project spec book (the technical specifications) and return the passages that answer the query.
+
+    Use this for what the contract documents REQUIRE: materials, standards (e.g. 'ASTM C 150'),
+    strengths, tolerances, test methods, curing, submittal requirements, execution rules.
+    Use search_logs instead for what has HAPPENED on the project: existing RFIs and
+    submittals, their status and who has the ball in court. To check a submittal or answer
+    an RFI, call both: search_logs for the item, search_specs for the requirement.
+
+    query: plain words or a standard number, e.g. 'foundation wall concrete strength'.
+    section: optional spec section to search within, e.g. '03 30 00' (or '033000').
+
+    Returns the top 5 passages, best first. Each starts with its citation in brackets
+    (section, article.paragraph, page label, e.g. [03 30 00, 2.14.A, p. 03 30 00-11]), then
+    its location path and text. Quote and cite these when answering. If no passage states
+    what the user asked, say the spec book doesn't say; don't fill the gap.
+    """
+    query = query.strip()
+    if not query:
+        raise ToolError("Query is empty. Pass words like 'cement type' or a standard like 'ASTM C 150'.")
+    if section is not None:
+        section = section.strip()
+        if not section:
+            section = None
+        elif not SPEC_SECTION_LOOSE.match(section):
+            raise ToolError(f"Section {section!r} is not in the format 'NN NN NN' (for example '03 30 00'). "
+                            "Leave section out to search the whole spec book.")
+    index = spec_index_loaded()
+    results = index.search(query, k=SPEC_TOP_K, section=section)
+    if not results:
+        sections = sorted({c["section"] for c in index.chunks})
+        raise ToolError(f"Section {section!r} is not in this spec book. Sections in the book: "
+                        f"{', '.join(sections)}. Or leave section out to search everything.")
+    log.info("search_specs %r section=%s -> %s", query, section, [c["cite"] for c in results])
+    blocks = [f"[{c['cite']}]\n{c['path']}\n{c['text']}" for c in results]
+    scope = f" in section {results[0]['section']}" if section else ""
+    return f"Top {len(results)} spec book passages for {query!r}{scope}:\n\n" + "\n\n---\n\n".join(blocks)
 
 
 @mcp.tool(annotations=READ_ONLY)

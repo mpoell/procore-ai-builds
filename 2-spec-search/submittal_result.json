@@ -1,0 +1,177 @@
+[
+ {
+  "property": "cement",
+  "submitted": "ASTM C150 Type I/II",
+  "query": "portland cement type ASTM C 150",
+  "pinned": [
+   "03 30 00, 2.14.A, p. 03 30 00-11"
+  ],
+  "retrieved": [
+   "03 30 00, 2.4.A, p. 03 30 00-4",
+   "40 20 40, 1.3.F, p. 40 20 40-1",
+   "33 05 16, 2.9, p. 33 05 16-3",
+   "03 30 00, 2.12.B, p. 03 30 00-10",
+   "03 30 00, 2.12.A, p. 03 30 00-10",
+   "40 20 90, 2.7, p. 40 20 90-2",
+   "40 20 40, 2.6.A, p. 40 20 40-2",
+   "40 20 40, 2.6.G, p. 40 20 40-3"
+  ],
+  "model_verdict": "unclear",
+  "verdict": "unclear",
+  "guard_notes": [],
+  "requirement": "ASTM C 150, Type I; gray",
+  "spec_quote": "Portland Cement: ASTM C 150, Type I; gray.",
+  "cite": "03 30 00, 2.4.A.1, p. 03 30 00-4",
+  "reason": "The spec requires ASTM C 150 Type I cement, but the submittal lists a dual-rated Type I/II cement. Whether this is equivalent needs the engineer's judgment."
+ },
+ {
+  "property": "fly_ash_percent",
+  "submitted": 25,
+  "query": "fly ash percent of cementitious materials limit",
+  "pinned": [
+   "03 30 00, 2.14.A, p. 03 30 00-11"
+  ],
+  "retrieved": [
+   "03 30 00, 2.13.B, p. 03 30 00-10",
+   "03 30 00, 2.4.A, p. 03 30 00-4",
+   "03 30 00, 1.3, p. 03 30 00-1",
+   "03 30 00, 2.14.B, p. 03 30 00-11",
+   "03 30 00, 2.14.A, p. 03 30 00-11",
+   "03 30 00, 2.13.C, p. 03 30 00-10",
+   "03 30 00, 2.14.C, p. 03 30 00-11",
+   "03 30 00, 2.13.F, p. 03 30 00-11"
+  ],
+  "model_verdict": "unclear",
+  "verdict": "unclear",
+  "guard_notes": [],
+  "requirement": "Fly ash 25 percent (not stated as a maximum or minimum)",
+  "spec_quote": "1. Fly Ash: 25 percent.",
+  "cite": "03 30 00, 2.13.B.1, p. 03 30 00-10",
+  "reason": "The spec gives 25 percent fly ash but does not say whether it is a maximum or a minimum. The lead-in also calls for reducing portland cement by not less than 40 percent, which 25 percent fly ash alone would not meet, so the engineer must interpret this."
+ },
+ {
+  "property": "water_cement_ratio",
+  "submitted": 0.48,
+  "query": "foundation walls maximum water-cementitious materials ratio",
+  "pinned": [
+   "03 30 00, 2.14.A, p. 03 30 00-11"
+  ],
+  "retrieved": [
+   "03 30 00, 2.14.A, p. 03 30 00-11",
+   "33 05 16, 2.3.B, p. 33 05 16-2",
+   "03 30 00, 2.14.B, p. 03 30 00-11",
+   "03 30 00, 3.9.V, p. 03 30 00-18",
+   "03 30 00, 3.18.I, p. 03 30 00-24",
+   "03 30 00, 2.14.C, p. 03 30 00-11",
+   "03 05 10, 3.2.A, p. 03 05 10-1",
+   "03 30 00, 2.13.B, p. 03 30 00-10"
+  ],
+  "model_verdict": "pass",
+  "verdict": "pass",
+  "guard_notes": [],
+  "requirement": "\u2264 0.5",
+  "spec_quote": "Maximum Water-Cementitious Materials Ratio: 0.5",
+  "cite": "03 30 00, 2.14.A.2, p. 03 30 00-11",
+  "reason": "The spec sets a maximum water-cementitious materials ratio of 0.5 for footings and foundation walls. The submitted 0.48 is within that limit."
+ },
+ {
+  "property": "strength_28_day_psi",
+  "submitted": 4000,
+  "query": "foundation walls minimum compressive strength 28 days psi",
+  "pinned": [
+   "03 30 00, 2.14.A, p. 03 30 00-11"
+  ],
+  "retrieved": [
+   "03 30 00, 2.14.A, p. 03 30 00-11",
+   "33 05 16, 3.3.A, p. 33 05 16-6",
+   "05 50 00, 2.5.J, p. 05 50 00-4",
+   "33 05 16, 2.10.B, p. 33 05 16-4",
+   "03 30 00, 2.14.B, p. 03 30 00-11",
+   "03 05 10, 3.1.C, p. 03 05 10-1",
+   "40 07 64, 2.1.O, p. 40 07 64-4",
+   "03 30 00, 3.9.Q, p. 03 30 00-17"
+  ],
+  "model_verdict": "fail",
+  "verdict": "fail",
+  "guard_notes": [],
+  "requirement": "\u2265 4500 psi at 28 days",
+  "spec_quote": "Minimum Compressive Strength: 4500 psi at 28 days.",
+  "cite": "03 30 00, 2.14.A.1, p. 03 30 00-11",
+  "reason": "The spec requires a minimum 28-day compressive strength of 4500 psi for footings and foundation walls. The submitted 4000 psi is below that minimum."
+ },
+ {
+  "property": "air_content_percent",
+  "submitted": 6.0,
+  "query": "foundation walls air content percent",
+  "pinned": [
+   "03 30 00, 2.14.A, p. 03 30 00-11"
+  ],
+  "retrieved": [
+   "03 30 00, 2.14.A, p. 03 30 00-11",
+   "03 30 00, 2.14.B, p. 03 30 00-11",
+   "05 12 00, 2.1.B, p. 05 12 00-3",
+   "03 30 00, 2.14.C, p. 03 30 00-11",
+   "03 30 00, 2.13.B, p. 03 30 00-10",
+   "05 12 00, 2.1.A, p. 05 12 00-3",
+   "26 56 19, 2.3.F, p. 26 56 19-2",
+   "31 23 16, 3.6, p. 31 23 16-7"
+  ],
+  "model_verdict": "pass",
+  "verdict": "pass",
+  "guard_notes": [],
+  "requirement": "6% \u00b1 1.5% at point of delivery (for 1-in. nominal maximum aggregate)",
+  "spec_quote": "Air Content: 6 percent, plus or minus 1.5 percent at point of delivery for 1-inch nominal maximum aggregate size.",
+  "cite": "03 30 00, 2.14.A.4, p. 03 30 00-11",
+  "reason": "The submittal shows 1-inch maximum aggregate, so the 6% \u00b1 1.5% range (4.5% to 7.5%) applies. The submitted 6.0% falls within that range."
+ },
+ {
+  "property": "max_aggregate_in",
+  "submitted": 1.0,
+  "query": "maximum coarse aggregate size inch",
+  "pinned": [
+   "03 30 00, 2.14.A, p. 03 30 00-11"
+  ],
+  "retrieved": [
+   "03 30 00, 2.4.C, p. 03 30 00-5",
+   "03 30 00, 2.4.D, p. 03 30 00-5",
+   "31 20 00, 2.4, p. 31 20 00-3",
+   "31 23 33, 2.3.A, p. 31 23 33-2",
+   "03 30 00, 2.14.A, p. 03 30 00-11",
+   "32 15 40, 3.5, p. 32 15 40-4",
+   "32 15 40, 2.1.A, p. 32 15 40-2",
+   "03 30 00, 2.14.B, p. 03 30 00-11"
+  ],
+  "model_verdict": "pass",
+  "verdict": "pass",
+  "guard_notes": [],
+  "requirement": "\u2264 1 inch nominal",
+  "spec_quote": "Maximum Coarse-Aggregate Size: 1 inch nominal.",
+  "cite": "03 30 00, 2.4.C.1, p. 03 30 00-5",
+  "reason": "The spec sets a maximum nominal coarse-aggregate size of 1 inch for normal-weight concrete aggregates. The submitted 1.0 inch meets that limit."
+ },
+ {
+  "property": "slump_in",
+  "submitted": 5,
+  "query": "foundation walls slump limit inches",
+  "pinned": [
+   "03 30 00, 2.14.A, p. 03 30 00-11"
+  ],
+  "retrieved": [
+   "03 30 00, 2.14.A, p. 03 30 00-11",
+   "03 30 00, 3.9.Q, p. 03 30 00-17",
+   "31 23 33, 3.13.A, p. 31 23 33-6",
+   "03 30 00, 2.14.B, p. 03 30 00-11",
+   "03 30 00, 2.14.C, p. 03 30 00-11",
+   "03 30 00, 3.1.C, p. 03 30 00-12",
+   "03 30 00, 3.9.V, p. 03 30 00-18",
+   "02 41 00, 3.5.C, p. 02 41 00-3"
+  ],
+  "model_verdict": "unclear",
+  "verdict": "unclear",
+  "guard_notes": [],
+  "requirement": "\u2264 5 in. (for concrete with verified slump of 2 to 4 in. before adding HRWR or plasticizing admixture)",
+  "spec_quote": "Slump Limit: 5 inches for concrete with verified slump of 2 to 4 inches before adding high-range water-reducing admixture or plasticizing admixture.",
+  "cite": "03 30 00, 2.14.A.3, p. 03 30 00-11",
+  "reason": "The 5-inch slump limit applies only to concrete with a 2 to 4 inch slump before a high-range water-reducing or plasticizing admixture is added. The submittal does not show such an admixture, so whether the limit applies cannot be confirmed."
+ }
+]
