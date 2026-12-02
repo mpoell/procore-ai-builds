@@ -70,10 +70,12 @@ def check_citations(text, chunks):
     return found
 
 
-def answer(question, k=8, embeddings_only=False, section=None):
+def answer(question, k=8, embeddings_only=False, section=None, chunks=None):
+    """chunks: excerpts to answer from, already retrieved (e.g. by a reranker). If None, search as usual."""
     global _client
     _client = _client or anthropic.Anthropic()
-    chunks = get_index().search(question, k=k, embeddings_only=embeddings_only, section=section)
+    if chunks is None:
+        chunks = get_index().search(question, k=k, embeddings_only=embeddings_only, section=section)
     user = f"{format_excerpts(chunks)}\n\nQuestion: {question}"
     response = _client.beta.messages.create(
         model=MODEL,

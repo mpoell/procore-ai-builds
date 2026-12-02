@@ -1,0 +1,30 @@
+{"id": "Q01", "type": "answerable", "question": "What 28-day compressive strength do the footings and foundation walls need?", "expected": ["4500"], "section": "03 30 00", "paragraph": "2.14.A"}
+{"id": "Q02", "type": "answerable", "question": "How long do we have to keep the concrete wet after a pour?", "expected": ["seven", "7 days", "7-day"], "section": "03 30 00", "paragraph": "3.14.F"}
+{"id": "Q03", "type": "answerable", "question": "How soon can we strip the wall forms?", "expected": ["24 hours", "24 hour"], "section": "03 30 00", "paragraph": "3.3.A"}
+{"id": "Q04", "type": "answerable", "question": "What's the minimum cement content for the slab on grade?", "expected": ["470"], "section": "03 30 00", "paragraph": "2.14.B"}
+{"id": "Q05", "type": "answerable", "question": "How hot can the concrete be when we place it?", "expected": ["90"], "section": "03 30 00", "paragraph": "3.9.I"}
+{"id": "Q06", "type": "answerable", "question": "How much should flowable fill weigh per cubic foot?", "expected": ["125"], "section": "03 30 00", "paragraph": "2.13.F", "held_out": true}
+{"id": "Q07", "type": "answerable", "question": "What pH does the topsoil need to be?", "expected": ["6.0", "8.0", "6.1", "7.8"], "section": "32 92 19", "match": "all", "paragraph": "2.5.C"}
+{"id": "Q08", "type": "answerable", "question": "How much compaction do we need for fill in unpaved areas?", "expected": ["85"], "section": "31 20 00", "paragraph": "1.4.F"}
+{"id": "Q09", "type": "answerable", "question": "How deep does buried pipe need to be in grass areas outside the pavement?", "expected": ["42"], "section": "31 23 33", "paragraph": "3.4.A", "held_out": true}
+{"id": "Q10", "type": "answerable", "question": "How long do we hold the pressure test on a buried 24-inch pipe?", "expected": ["8 hours", "8 hour", "eight hours"], "section": "40 05 15", "paragraph": "3.8.C"}
+{"id": "Q11", "type": "answerable", "question": "What pressure do we test the process air piping at?", "expected": ["8 psig", "8 psi"], "section": "40 05 15", "paragraph": "3.12.A"}
+{"id": "Q12", "type": "answerable", "question": "How are the gravity sewer lines leak tested?", "expected": ["low pressure air"], "section": "33 31 00", "paragraph": "3.10.B"}
+{"id": "Q13", "type": "not_in_spec", "question": "What's the maximum spacing for fire sprinkler heads?", "expected": null, "section": null}
+{"id": "Q14", "type": "answerable", "question": "How far apart do the water line and sewer have to be when they run side by side?", "expected": ["10 ft", "10 feet", "ten feet"], "section": "33 31 00", "paragraph": "3.4.A"}
+{"id": "Q15", "type": "answerable", "question": "After pouring thrust blocks, how long do we wait before pressure testing the line?", "expected": ["10 days", "10-day", "ten days"], "section": "40 05 15", "paragraph": "3.8.A", "held_out": true}
+{"id": "Q16", "type": "answerable", "question": "What time can crews start work in the morning?", "expected": ["7 AM", "7 a.m.", "7:00 AM", "7:00 a.m."], "section": "01 10 00", "paragraph": "1.8.A"}
+{"id": "Q17", "type": "answerable", "question": "How long does the engineer have to return a submittal?", "expected": ["14"], "section": "01 33 00", "paragraph": "1.2.C", "held_out": true}
+{"id": "Q18", "type": "answerable", "question": "How fast can we fill a tank for the leak test?", "expected": ["3 feet", "3 ft", "three feet"], "section": "03 05 10", "paragraph": "3.2.A"}
+{"id": "Q19", "type": "answerable", "question": "How far apart are the side rails on a steel ladder?", "expected": ["16"], "section": "05 50 00", "paragraph": "2.9.D"}
+{"id": "Q20", "type": "answerable", "question": "What's the maximum flow through the screw screen?", "expected": ["160"], "section": "46 02 01", "paragraph": "2.02.A"}
+{"id": "Q21", "type": "not_in_spec", "question": "Required slump for shotcrete?", "expected": null, "section": null}
+{"id": "Q22", "type": "not_in_spec", "question": "What are the liquidated damages per day for finishing late?", "expected": null, "section": null}
+{"id": "Q23", "type": "not_in_spec", "question": "What percentage retainage is held on progress payments?", "expected": null, "section": null, "held_out": true}
+{"id": "Q24", "type": "answerable", "question": "What lap splice length is required for #5 rebar?", "expected": ["48 bar diameters", "30 inches"], "section": "03 30 00", "paragraph": "3.5.K"}
+{"id": "Q25", "type": "not_in_spec", "question": "How thick is the asphalt surface course on the access road?", "expected": null, "section": null}
+{"id": "Q26", "type": "identifier", "question": "What ASTM standard do the reinforcing bars have to meet?", "expected": ["A 615"], "section": "03 30 00", "paragraph": "2.2.B"}
+{"id": "Q27", "type": "identifier", "question": "What ASTM standard do the PVC sewer pipe gaskets have to meet?", "expected": ["F477"], "section": "33 31 00", "paragraph": "2.1.C"}
+{"id": "Q28", "type": "identifier", "question": "What is ASTM D 1751 used for in this spec book?", "expected": ["joint filler", "filler strips"], "section": "03 30 00", "paragraph": "2.11.A"}
+{"id": "Q29", "type": "identifier", "question": "What thickness class is required for 18-inch ductile iron pipe with grooved-end joints?", "expected": ["54"], "section": "40 20 40", "paragraph": "2.3.A", "held_out": true}
+{"id": "Q30", "type": "identifier", "question": "Which ASTM test method is used for riprap durability?", "expected": ["D3744"], "section": "31 37 00", "paragraph": "1.3.C"}
