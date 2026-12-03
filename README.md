@@ -8,7 +8,7 @@ Three builds promised on 11/25, shipped 12/2.
 From one prompt in Claude Desktop, it finds a conflict between the spec book and sheet S-001, checks the RFI log for a duplicate, drafts the RFI, and creates it in the Procore sandbox only after approval. The conflict is planted for the demo. **[Watch the 3-minute recording](https://drive.google.com/file/d/1WVcJpr-IhtEqcJC9mAzqx3FlpXPeFgbw/view?usp=sharing)**
 
 **2. Spec search scorecard** ([2-spec-search](2-spec-search/) and [3-evals](3-evals/))
-Paragraph-level recall at 5 went from 17 of 20 with embeddings alone to 20 of 20 with hybrid search plus reranking, with 24 of 24 answers correct, zero wrong-and-confident answers, and 5 of 6 correct on the held-out set.
+Paragraph-level recall at 5 went from 17 of 20 with embeddings alone to 20 of 20 with hybrid search plus reranking, with 24 of 24 answers correct, zero wrong-and-confident answers, and 5 of 6 correct on the held-out set. The spec book is a public bid set, the [technical specifications for the Timberland wastewater project](https://psc.ky.gov/pscecf/2022-00432/rateintervention%40ky.gov/08172023021845/KY0083755_Technical_Specifications_-_digitally_signed.pdf) filed with the Kentucky Public Service Commission. The S-001 sheet note is the only planted document.
 
 **3. Credit model** ([5-credit-model](5-credit-model/))
 For a 20-project GC, the base case is about 104,000 to 186,000 credits a month at full use and 1.0M to 1.6M in year 1. Credits only, no prices.
