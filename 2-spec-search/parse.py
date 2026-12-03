@@ -16,6 +16,14 @@ HERE = Path(__file__).parent
 PDF = HERE / "spec.pdf"
 OUT = HERE / "chunks.json"
 
+# Drawing sheet notes indexed alongside the spec book (dummy data). Each file is chunked per
+# numbered note group and tagged with its discipline and sheet; lines starting with # are skipped.
+DRAWING_NOTES = [
+    dict(file="drawings/S-001_general_notes.txt", discipline="structural", sheet="S-001",
+         title="STRUCTURAL GENERAL NOTES"),
+]
+NOTE_GROUP_RE = re.compile(r"^(\d{1,2})\.\s+(\S.*)$")  # "3. CAST-IN-PLACE CONCRETE"
+
 FIRST_CONTENT_PAGE = 5  # pp. 1-4 are cover (with signature block), blank page and table of contents
 
 SECTION_RE = re.compile(r"^SECTION\s+(\d{2})\s?(\d{2})\s?(\d{2})(\.\d+)?\s*(.*)$")
@@ -303,12 +311,45 @@ def split_long(lines):
     return out
 
 
+def drawing_chunks(start_id):
+    """One chunk per numbered note group on each sheet in DRAWING_NOTES.
+
+    The sheet number fills the section slot, so search, the section filter and the citation
+    format work unchanged: cite 'S-001, Note 3', path 'SHEET S-001 STRUCTURAL GENERAL NOTES > 3. ...'.
+    """
+    out = []
+    for d in DRAWING_NOTES:
+        groups, cur = [], None
+        for line in (HERE / d["file"]).read_text().splitlines():
+            line = line.strip()
+            if not line or line.startswith("#"):
+                continue
+            m = NOTE_GROUP_RE.match(line)
+            if m:
+                cur = dict(num=m[1], heading=m[2], lines=[])
+                groups.append(cur)
+            elif cur:
+                cur["lines"].append(line)
+        for g in groups:
+            out.append(dict(
+                section=d["sheet"], section_title=d["title"], part=None, article=f"{g['num']}. {g['heading']}",
+                paragraph=None, paragraph_title=None, page_label=d["sheet"], page_labels=[d["sheet"]],
+                pdf_page=None, pdf_pages=[], label_derived=False,
+                path=f"SHEET {d['sheet']} {d['title']} > {g['num']}. {g['heading']}",
+                text="\n".join(g["lines"]), cite=f"{d['sheet']}, Note {g['num']}",
+                source="drawing", discipline=d["discipline"], sheet=d["sheet"], id=start_id + len(out)))
+    return out
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--n", type=int, default=20)
     ap.add_argument("--start", type=int, default=0)
     args = ap.parse_args()
     chunks = chunk(parse())
+    for c in chunks:
+        c.update(source="spec_book", discipline=None, sheet=None)
+    chunks += drawing_chunks(start_id=len(chunks))  # appended, so spec book chunk ids don't move
     OUT.write_text(json.dumps(chunks, indent=1))
     print(f"{len(chunks)} chunks -> {OUT.name}", file=sys.stderr)
     for c in chunks[args.start:args.start + args.n]:

@@ -1,0 +1,17 @@
+# PLANTED CONFLICT FOR A DEMO. Dummy data, not from any real drawing set. Note 3.1 (foundation walls, 4000 psi) deliberately disagrees with spec section 03 30 00, 2.14.A.1 (4500 psi). Lines starting with # are not indexed.
+
+SHEET S-001 STRUCTURAL GENERAL NOTES
+
+1. GENERAL
+1.1 These notes apply to all structural drawings unless noted otherwise on individual sheets.
+1.2 Contractor shall verify all dimensions and existing conditions before starting work and report discrepancies to the Engineer.
+1.3 Refer to the project specifications for materials, testing and execution requirements not covered by these notes.
+
+2. FOUNDATIONS
+2.1 Footings shall bear on undisturbed native soil or compacted structural fill approved by the geotechnical engineer.
+2.2 Bottom of exterior footings shall be a minimum of 2'-6" below finished grade.
+
+3. CAST-IN-PLACE CONCRETE
+3.1 Foundation walls: normal-weight concrete, minimum compressive strength 4000 psi at 28 days.
+3.2 Reinforcing steel: ASTM A 615, Grade 60, deformed bars.
+3.3 Provide chamfers at all exposed edges of foundation walls unless noted otherwise.

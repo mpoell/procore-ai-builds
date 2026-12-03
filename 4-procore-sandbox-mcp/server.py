@@ -301,7 +301,7 @@ def spec_index_loaded():
 
 @mcp.tool(annotations=ToolAnnotations(read_only_hint=True, open_world_hint=False))
 def search_specs(query: str, section: str | None = None) -> str:
-    """Search the project spec book (the technical specifications) for the passages that answer the query.
+    """Search the project spec book (the technical specifications) and the drawing sheet notes for the passages that answer the query.
 
     Use this for what the contract documents REQUIRE: materials, standards (e.g. 'ASTM C 150'),
     strengths, tolerances, curing, execution rules. Use list_rfis, get_rfi and list_submittals
@@ -310,9 +310,11 @@ def search_specs(query: str, section: str | None = None) -> str:
     query: plain words or a standard number, e.g. 'anchor bolt projection'.
     section: optional spec section to search within, e.g. '05 12 00' (or '051200').
 
-    Returns the top 5 passages, best first. Each starts with its citation in brackets
-    (section, article.paragraph, page label), then its location path and text. Quote and
-    cite these. If no passage states what was asked, say the spec book doesn't say.
+    Returns the top 5 passages from the spec book and drawing notes, best first. Each starts
+    with its citation in brackets: spec book passages as (section, article.paragraph, page
+    label), drawing notes as (sheet, note group), e.g. [S-001, Note 3]. Then its location path
+    and text. Quote and cite these. If no passage states what was asked, say the spec book
+    and drawing notes don't say.
     """
     query = query.strip()
     if not query:
@@ -330,7 +332,7 @@ def search_specs(query: str, section: str | None = None) -> str:
                         f"{', '.join(sections)}. Or leave section out to search everything.")
     blocks = [f"[{c['cite']}]\n{c['path']}\n{c['text']}" for c in results]
     scope = f" in section {results[0]['section']}" if section else ""
-    return f"Top {len(results)} spec book passages for {query!r}{scope}:\n\n" + "\n\n---\n\n".join(blocks)
+    return f"Top {len(results)} passages from the spec book and drawing notes for {query!r}{scope}:\n\n" + "\n\n---\n\n".join(blocks)
 
 
 if __name__ == "__main__":
