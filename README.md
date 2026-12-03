@@ -67,6 +67,12 @@ npx @modelcontextprotocol/inspector uv --directory . run server.py
 
 ## What I learned
 
-- **Reranking moved retrieval more than hybrid search did.** Hybrid fixed two questions and broke two; a cross-encoder rescoring the top 30 took paragraph recall from 17 of 20 to 20 of 20.
-- **Fewer, task-shaped tools beat a bigger surface.** With two servers both exposing `search_specs`, the agent wandered for about 18 calls; scoped to one server it took about 8.
-- **Credits split into a fixed indexing floor and variable use,** so what you index and when moves year 1 as much as adoption does. Indexing in waves cuts the base case by 243,000 credits.
+I came into this with some coding background and a lot of hands-on AI use in my sales work, where I'd built my own tools with Claude. I hadn't built an MCP server, a retrieval pipeline, an eval or an OAuth integration. All of it was new to me as of 11/25. These are the mechanics I can now explain and build:
+
+- **How models and agents work.** Tokens and context windows, embeddings, next-token prediction, and the agent loop, where the model asks for a tool and the app runs it.
+- **MCP on the wire.** JSON-RPC over stdio, what initialize, tools/list and tools/call actually send, watched in the MCP Inspector and then run in Claude Desktop.
+- **Retrieval over construction documents.** Parsing a spec book by section, article and paragraph, chunking along that structure, embeddings vs BM25, rank fusion, reranking, and answers that cite their source or say "not in the spec book."
+- **Evals.** A frozen golden set with held-out questions, recall at 5 at the section and paragraph level, a grader I spot-checked by hand, and a wrong-and-confident count. Hybrid search alone fixed two questions and broke two. Reranking took paragraph recall from 17 of 20 to 20 of 20.
+- **Procore's platform.** The Developer Sandbox, the OAuth authorization code flow done by hand, single-use refresh tokens, pagination and rate limits, how RFIs and submittals move, and where webhooks and per-user permissions come in for a hosted version.
+- **Tool design.** Six task-shaped tools with one gated write beat a big surface. With two servers exposing the same search tool, the agent wandered for about 18 calls. Scoped to one server, it took about 8.
+- **Consumption pricing.** Credits split into a fixed indexing floor and variable use, so what you index and when moves year 1 as much as adoption does. Indexing in waves cuts the base case by 243,000 credits.
