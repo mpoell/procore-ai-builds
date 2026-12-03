@@ -1,0 +1,25 @@
+name,low,base,high,unit,source_note
+active_projects,20,20,20,projects,The ask: 20-project general contractor
+pilot_projects,3,3,3,projects,The ask: Starter pilot size
+gb_per_project,10,30,75,GB,Assumption; replace with the customer's admin view
+indexing_rate,3,3,3,credits per GB per day,Procore credit policy
+days_per_month,30,30,30,days,Assumption
+volume_submittals,30,30,30,tasks per project per month,Assumption; replace with pilot data
+volume_rfis,15,15,15,tasks per project per month,Assumption; replace with pilot data
+volume_daily_logs,22,22,22,tasks per project per month,Assumption; replace with pilot data
+volume_searches,200,200,200,tasks per project per month,Assumption; replace with pilot data
+volume_scheduled_analyses,4,4,4,tasks per project per month,Assumption; replace with pilot data
+credits_submittals,30,,75,credits per task,Illustrative from Procore's published ranges; not a rate card (medium to complex)
+credits_rfis,20,,40,credits per task,Illustrative from Procore's published ranges; not a rate card (medium)
+credits_daily_logs,5,,15,credits per task,Illustrative from Procore's published ranges; not a rate card (standard)
+credits_searches,5,,15,credits per task,Illustrative from Procore's published ranges; not a rate card (standard Deep Search question)
+credits_scheduled_analyses,50,,100,credits per task,Illustrative from Procore's published ranges; not a rate card (complex)
+adoption_q1,0.25,0.25,0.25,share of full use,Assumption
+adoption_q2,0.50,0.50,0.50,share of full use,Assumption
+adoption_q3,0.75,0.75,0.75,share of full use,Assumption
+adoption_q4,1.00,1.00,1.00,share of full use,Assumption
+price_per_credit,,,,USD per credit,Blank by default; fill in from the customer's order
+index_wave_q1,0.25,0.25,0.25,share of projects indexed,Assumption; waves strategy uses the same ramp as adoption
+index_wave_q2,0.50,0.50,0.50,share of projects indexed,Assumption; waves strategy uses the same ramp as adoption
+index_wave_q3,0.75,0.75,0.75,share of projects indexed,Assumption; waves strategy uses the same ramp as adoption
+index_wave_q4,1.00,1.00,1.00,share of projects indexed,Assumption; waves strategy uses the same ramp as adoption
