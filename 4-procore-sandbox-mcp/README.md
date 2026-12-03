@@ -76,7 +76,7 @@ The community server [TylerIlunga/procore-mcp-server](https://github.com/TylerIl
 
 This server is the other end: six task-shaped tools for one workflow, plain-text results, and one write behind an approval. That means fewer calls and fewer wrong turns, but it only covers what I built. In more detail:
 
-- **Fewer wrong turns.** With five tools the model picks the right one from the name and docstring. With a discovery layer it has to search, read an endpoint schema, build a request, and often retry, which costs turns and tokens and gives more ways to go wrong.
+- **Fewer wrong turns.** With six tools the model picks the right one from the name and docstring. With a discovery layer it has to search, read an endpoint schema, build a request, and often retry, which costs turns and tokens and gives more ways to go wrong.
 - **Answers shaped for the job.** `list_rfis` returns ball in court and days overdue as one line per RFI, not Procore's raw JSON. `list_submittals` reads the spec section out of the title, because this sandbox leaves `specification_section` empty. A generic tool would hand the model the raw record and leave that work to it.
 - **Guardrails where they matter.** `create_rfi` refuses outside the sandbox, refuses duplicate subjects and past due dates, and its description says it creates a real record and must only be called after the user approves the draft. A generic "call any endpoint" tool can't carry rules like that for each write.
 - **Errors the model can act on.** A 404 on a project lists the projects that exist; an unknown RFI number lists the numbers that do.

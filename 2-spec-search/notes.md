@@ -5,7 +5,7 @@ Generated 2026-12-01 from `chunks.json` (2968 chunks), model `BAAI/bge-small-en-
 
 ## Tokenizer change
 
-Before (starter code): `re.findall(r"[a-z0-9]+", s.lower())` splits `ASTM C 150` into `astm`, `c`, `150`. `c` and `150` are common tokens (Class 150 flanges, stray `c.` list items), so BM25 rewarded chunks dense in `astm`/`c`/`150` — ball-valve specs — over the cement paragraph. It was also inconsistent: `C150` stayed one token but `C 150` didn't.
+Before (starter code): `re.findall(r"[a-z0-9]+", s.lower())` splits `ASTM C 150` into `astm`, `c`, `150`. `c` and `150` are common tokens (Class 150 flanges, stray `c.` list items), so BM25 rewarded chunks dense in `astm`/`c`/`150`, ball-valve specs, over the cement paragraph. It was also inconsistent: `C150` stayed one token but `C 150` didn't.
 
 After: standard designations are joined before tokenizing (`ASTM C 150`, `C150`, `C-150` → `c150`; `C 94/C 94M` → `c94`, `c94m`):
 
@@ -16,7 +16,7 @@ def tok(s):
     return re.findall(r"[a-z0-9]+", STD_RE.sub(r"\1\2", s.lower()))
 ```
 
-## Top 3 — before the tokenizer fix
+## Top 3, before the tokenizer fix
 
 **"ASTM C 150"**
 
@@ -42,7 +42,7 @@ def tok(s):
 | 2 | ✗ `31 23 33, 2.3.A, p. 31 23 33-2` 2.3 AGGREGATE PIPE BASE MATERIAL ¶ A | ✗ `31 20 00, 2.4, p. 31 20 00-3` 2.4 AGGREGATE BASE MATERIAL |
 | 3 | ✓ `03 30 00, 2.4.C, p. 03 30 00-5` 2.4 CONCRETE MATERIALS ¶ C (Normal-Weight Aggregates) (part 1 of 2) | ✓ `03 30 00, 2.4.C, p. 03 30 00-5` 2.4 CONCRETE MATERIALS ¶ C (Normal-Weight Aggregates) (part 1 of 2) |
 
-## Top 3 — after the tokenizer fix
+## Top 3, after the tokenizer fix
 
 **"ASTM C 150"**
 
@@ -99,7 +99,7 @@ Run 2026-12-01 with `claude-opus-5-5` (effort `medium`), hybrid retrieval, top 8
 | 4 | What's the maximum coarse aggregate size? | Answered: 1 inch nominal (2.4.C.1) | 6 (0) |
 | 5 | How soon can wall forms be stripped? | Answered: 24 h cumulative curing at ≥ 50 °F (3.3.A) | 9 (0) |
 | 6 | What grade of reinforcing bar is required? | Answered: ASTM A 615, Grade 60, deformed (2.2.B) | 4 (0) |
-| 7 | What does 05 12 00 require for structural steel shapes? | Answered: W-shapes A992; channels, angles, M/S-shapes, plate, bars A 36 (2.1.C–D) | 7 (0) |
+| 7 | What does 05 12 00 require for structural steel shapes? | Answered: W-shapes A992; channels, angles, M/S-shapes, plate, bars A 36 (2.1.C to D) | 7 (0) |
 | 8 | What's the maximum water-cement ratio? | Answered: 0.5, footings/foundation walls only (2.14.A.2) | 3 (0) |
 | 9 | What roofing membrane is specified? | Correctly "Not in the spec book" | 2 (0) |
 | 10 | What elevator manufacturer is specified? | Correctly "Not in the spec book" | 4 (0) |
@@ -110,7 +110,7 @@ Run 2026-12-01 with `claude-opus-5-5` (effort `medium`), hybrid retrieval, top 8
 - **Q2 is the one real miss, and it's a retrieval failure, not a model failure.** The answer is in `03 30 00, 3.14.F, p. 03 30 00-20` ("Keep surfaces continuously moist for not less than seven days" and the allowed methods). Hybrid ranked it #15, so it was never sent; embeddings alone rank it #3. Here BM25 *hurt*: the question's words ("long", "cured") match many 03 30 00 paragraphs about cure times for forms, wall panels and grinding. Claude answered with what it had and said explicitly that the general curing period wasn't in its excerpts.
 - **Claude cites finer than the chunks.** It cites sub-items like `2.4.A.1.c` even though the chunk is `2.4.A`. That's more useful to a reader, and it's why the citation check matches by prefix.
 - **The prompt's conflict rule works as intended.** In Q1 several strengths appear (4500, 4000, 3000, 5000 psi). Claude labels them as different elements, not conflicts, and says slabs and basin walls have no value in the excerpts.
-- Cost: about 1.4k–3.4k input tokens and 0.3k–1.2k output tokens per question.
+- Cost: about 1.4k to 3.4k input tokens and 0.3k to 1.2k output tokens per question.
 
 ### Q1. What 28-day compressive strength does the concrete need?
 
@@ -421,7 +421,7 @@ The manufacturer lists in the excerpts cover other products:
 
 - **Cement:** the spec says ASTM C 150 **Type I**; the submittal is dual-rated **Type I/II**. Type I/II cement normally meets Type I, but the spec doesn't say so, so it's the engineer's call. Not a pass.
 - **Fly ash:** `2.13.B` says to reduce portland cement "by not less than 40 percent", then lists "Fly Ash: 25 percent" without saying maximum or minimum. 25% fly ash alone can't produce a 40% reduction. The paragraph is internally ambiguous, and the submitted value equals the number, so a naive check would pass it.
-- **Slump:** the 5-inch limit in `2.14.A.3` applies only to concrete with a verified 2–4 inch slump before a high-range water reducer or plasticizer is added. The submittal lists no admixtures. (`2.5.C.4.b` separately requires 3 in. ± 1/2 in. before job-site HRWR.)
+- **Slump:** the 5-inch limit in `2.14.A.3` applies only to concrete with a verified 2 to 4 inch slump before a high-range water reducer or plasticizer is added. The submittal lists no admixtures. (`2.5.C.4.b` separately requires 3 in. ± 1/2 in. before job-site HRWR.)
 
 ### Queries and retrieved cites
 
@@ -439,5 +439,5 @@ Each property also got the pinned `03 30 00, 2.14.A, p. 03 30 00-11`.
 
 ### Lessons from building it
 
-- **Check properties together, not one by one.** On the first run each property was judged alone, and air content came back *unclear*: its requirement is written "for 1-inch nominal maximum aggregate size" and the model couldn't see that the same submittal lists 1.0 in. Passing the full submittal as context fixed it (now a pass: 6.0% is inside 4.5–7.5%). The model stayed cautious when it lacked context, which is the right failure direction.
+- **Check properties together, not one by one.** On the first run each property was judged alone, and air content came back *unclear*: its requirement is written "for 1-inch nominal maximum aggregate size" and the model couldn't see that the same submittal lists 1.0 in. Passing the full submittal as context fixed it (now a pass: 6.0% is inside 4.5% to 7.5%). The model stayed cautious when it lacked context, which is the right failure direction.
 - **Pin the element's paragraph.** Retrieval found `2.14.A` for most queries anyway, but not at #1 for aggregate size or fly ash. Pinning makes the foundation-wall values deterministic rather than a retrieval outcome.

@@ -286,6 +286,18 @@ Response:
 }
 ```
 
+## How to run
+
+Needs [uv](https://docs.astral.sh/uv/) and Python 3.11 or later. `seed.py` creates `construction.db` with dummy RFI and submittal logs; run it again any time to reset the data. Then open the server in the MCP Inspector:
+
+```bash
+cd 1-construction-mcp
+uv run seed.py
+npx @modelcontextprotocol/inspector uv --directory . run server.py
+```
+
+`search_specs` also needs the spec index built once: `cd ../2-spec-search && uv run python parse.py`.
+
 ## search_specs (added in Build 3)
 
 `search_specs(query, section=None)` searches the project spec book and returns the top 5 passages, each with its citation, for example `[03 30 00, 2.14.A, p. 03 30 00-11]`, then its path and text. It reuses the hybrid index from `../2-spec-search` (embeddings plus BM25). See that folder's README for how the index is built.
