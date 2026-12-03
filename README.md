@@ -1,8 +1,6 @@
 # Procore AI builds
 
-Three builds promised on 11/25, shipped 12/2.
-
-## The three builds
+## The three builds promised on 11/25, shipped 12/2
 
 **1. Procore sandbox MCP server** ([4-procore-sandbox-mcp](4-procore-sandbox-mcp/), built on [2-spec-search](2-spec-search/))
 From one prompt in Claude Desktop, it finds a conflict between the spec book and sheet S-001, checks the RFI log for a duplicate, drafts the RFI, and creates it in the Procore sandbox only after approval. The conflict is planted for the demo. **[Watch the 3-minute recording](https://drive.google.com/file/d/1WVcJpr-IhtEqcJC9mAzqx3FlpXPeFgbw/view?usp=sharing)**
